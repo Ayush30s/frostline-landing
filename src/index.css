@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* Brand + editorial typography tokens */
+  --bg: #000000;
+  --content: #ffffff;
+  --accent: #008150;
+  --hero-mark: #0a0a0a;
+  --hero-mark-min: 250px;
+  --hero-mark-max: 700px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  /* clip (not hidden) so oversized wordmarks are cropped without breaking position: sticky */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #008150;
+  color: #ffffff;
+}
+
+/* ---------- Lenis smooth scroll ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #008150;
+  border: 3px solid #000;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00a867;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section-pad {
+    @apply py-24 md:py-40;
+  }
+
+  /* Eyebrow / kicker label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em];
+  }
+
+  /* Buttons — sharp corners, hard offset shadow, press-on-hover */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold transition-all duration-300 ease-out;
+  }
+  .btn-green {
+    @apply bg-green-500 text-white hover:bg-green-600;
+  }
+  .btn-white {
+    @apply bg-white text-ink hover:bg-white/90;
+  }
+  .btn-ink {
+    @apply bg-ink text-white hover:bg-ink/90;
+  }
+  .btn-outline {
+    @apply border border-white/20 bg-transparent text-white hover:border-white/40 hover:bg-white/[0.04];
+  }
+  .btn-outline-ink {
+    @apply border border-ink/20 bg-transparent text-ink hover:border-ink/40 hover:bg-ink/[0.04];
+  }
+  /* subtle text link for secondary actions */
+  .link-quiet {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-white/60 transition-colors duration-300 hover:text-white;
+  }
+}
+
+@layer utilities {
+  .display {
+    @apply font-black leading-[0.92] tracking-tightest;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Blueprint grid — subtle technical backdrop */
+  .grid-lines-dark {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .grid-lines-light {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes isofloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.iso-cube {
+  animation: isofloat 5.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* ---------- Oversized editorial background wordmark ---------- */
+.hero-mark {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-weight: 900;
+  /* responsive 250px → 700px, scaling with the viewport in between */
+  font-size: clamp(var(--hero-mark-min), 40vw, var(--hero-mark-max));
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: var(--hero-mark);
+  user-select: none;
+  -webkit-user-select: none;
+  /* base state = final state, so it stays visible under reduced-motion */
+  opacity: 1;
+  transform: translateY(0);
+  animation: heroMarkIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+@keyframes heroMarkIn {
+  from {
+    opacity: 0;
+    transform: translateY(64px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- GiantWord: per-section oversized background typography ---------- */
+.gw {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  will-change: transform, opacity, filter;
+}
+/* each variant hides itself, then reveals when .gw-in is added (in viewport) */
+.gw-up {
+  opacity: 0;
+  translate: 0 70px;
+  transition: opacity 1.2s ease, translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gw-left {
+  opacity: 0;
+  translate: -90px 0;
+  transition: opacity 1.2s ease, translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gw-right {
+  opacity: 0;
+  translate: 90px 0;
+  transition: opacity 1.2s ease, translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gw-scale {
+  opacity: 0;
+  scale: 1.18;
+  transition: opacity 1.3s ease, scale 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gw-blur {
+  opacity: 0;
+  filter: blur(26px);
+  transition: opacity 1.4s ease, filter 1.4s ease;
+}
+.gw-diag {
+  opacity: 0;
+  rotate: -8deg;
+  translate: 70px 30px;
+  transition: opacity 1.2s ease, translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gw-mask {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.3s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.3s ease;
+}
+.gw-vertical {
+  writing-mode: vertical-rl;
+  opacity: 0;
+  translate: 0 60px;
+  transition: opacity 1.2s ease, translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gw-in {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: blur(0);
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
