@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { IceCream, Fish, Snowflake, Croissant } from 'lucide-react'
 import GiantWord from './GiantWord'
+import SectionHead from './SectionHead'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -42,23 +43,17 @@ export default function TemperatureVisualizer() {
   const zone = ZONES[active]
 
   return (
-    <section ref={sectionRef} className="section-pad relative overflow-clip bg-bone text-ink">
+    <section ref={sectionRef} className="section-pad relative overflow-clip bg-white text-ink">
       <GiantWord
         text="PRECISION"
         anim="blur"
-        className="bottom-[-6%] right-[-5%] text-[clamp(180px,26vw,440px)] text-black/[0.04]"
+        className="bottom-[-6%] right-[-5%] text-[clamp(180px,26vw,440px)] text-black/[0.03]"
       />
       <div className="container-x relative z-10 max-w-5xl">
-        <div className="max-w-2xl">
-          <p className="eyebrow text-ink/40">
-            <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> Temperature control
-          </p>
-          <h2 className="display mt-5 text-[clamp(2rem,4.6vw,3.4rem)]">Every degree, accounted for.</h2>
-          <p className="mt-5 text-lg text-ink/60">
-            From -25°C ice cream to +5°C pharma, Frostline transporters hold the exact window your cargo demands —
-            and log it every 30 seconds. Scroll to sweep the scale.
-          </p>
-        </div>
+        <SectionHead label="Temperature control" title="Every degree, accounted for.">
+          From -25°C ice cream to +5°C pharma, Frostline transporters hold the exact window your cargo demands —
+          and log it every 30 seconds. Scroll to sweep the scale.
+        </SectionHead>
 
         {/* Thermometer */}
         <div className="relative mt-16">

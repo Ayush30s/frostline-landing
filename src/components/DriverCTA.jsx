@@ -11,7 +11,7 @@ const PERKS = [
 
 export default function DriverCTA() {
   return (
-    <section id="drivers" className="section-pad relative overflow-clip bg-bone text-ink">
+    <section id="drivers" className="section-pad relative overflow-clip bg-white text-ink">
       <GiantWord
         text="FRESH"
         anim="right"
