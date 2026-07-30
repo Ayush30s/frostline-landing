@@ -73,7 +73,7 @@ export default function TemperatureVisualizer() {
 
           {/* indicator */}
           <motion.div className="absolute -top-2 -bottom-2 z-10 w-0" style={{ left: indicatorLeft }}>
-            <div className="mx-auto h-full w-1.5 -translate-x-1/2 bg-green-500 shadow-[0_0_0_2px_#141414]" />
+            <div className="mx-auto h-full w-1.5 -translate-x-1/2 rounded-md bg-green-500 shadow-[0_0_0_2px_#141414]" />
           </motion.div>
         </div>
 
