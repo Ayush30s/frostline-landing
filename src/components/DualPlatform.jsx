@@ -110,7 +110,7 @@ function Phone() {
                   {d.initials}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center">
                     <p className="truncate text-sm font-semibold text-ink">{d.name}</p>
                     <span className="flex items-center gap-1 text-[10px] font-medium text-green-600">
                       <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> Available
