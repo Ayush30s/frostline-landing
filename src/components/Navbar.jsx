@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Cube from './Cube'
+import AnimatedButton from './AnimatedButton'
+import SwapLink from './SwapLink'
 import { cn } from '../lib/utils'
 
 const LINKS = [
@@ -10,6 +12,7 @@ const LINKS = [
   { label: 'The platform', href: '#platform' },
   { label: 'Drive with us', href: '#drivers' },
 ]
+
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -37,20 +40,14 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-10 lg:flex">
           {LINKS.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="text-sm font-medium text-white/55 transition-colors duration-300 hover:text-white"
-            >
-              {l.label}
-            </a>
+            <SwapLink key={l.label} href={l.href} label={l.label} className="text-sm font-medium text-white/55" />
           ))}
         </div>
 
         <div className="hidden lg:block">
-          <a href="#quote" className="btn btn-green !px-5 !py-2.5">
+          <AnimatedButton as="a" href="#quote" variant="green" className="!px-5 !py-2.5">
             Get a quote
-          </a>
+          </AnimatedButton>
         </div>
 
         <button className="text-white lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
@@ -92,9 +89,15 @@ export default function Navbar() {
                     {l.label}
                   </a>
                 ))}
-                <a href="#quote" onClick={() => setOpen(false)} className="btn btn-green mt-4 w-full">
+                <AnimatedButton
+                  as="a"
+                  href="#quote"
+                  onClick={() => setOpen(false)}
+                  variant="green"
+                  className="mt-4 w-full"
+                >
                   Get a quote
-                </a>
+                </AnimatedButton>
               </div>
             </motion.div>
           </>

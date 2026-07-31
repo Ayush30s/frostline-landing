@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useCountUp } from '../hooks/useCountUp'
+import AmbientBackground from './AmbientBackground'
 
 const STATS = [
   { value: 500, decimals: 0, suffix: '+', label: 'Verified transporters' },
@@ -51,8 +52,9 @@ export default function StatsBar() {
   }, [])
 
   return (
-    <section ref={ref} className="bg-black py-24 md:py-36">
-      <div className="container-x">
+    <section ref={ref} className="relative overflow-hidden bg-black py-24 md:py-36">
+      <AmbientBackground />
+      <div className="container-x relative z-10">
         <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.28em] text-white/40">
           <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> Facts &amp; figures
         </p>

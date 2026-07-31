@@ -1,6 +1,7 @@
-import { Twitter, Linkedin, Instagram, MapPin, Phone, Mail } from 'lucide-react'
+import { Twitter, Linkedin, Instagram, MapPin, Phone, Mail, ArrowRight } from 'lucide-react'
 import Cube from './Cube'
-import CircularCTA from './CircularCTA'
+import SwapLink from './SwapLink'
+import AnimatedButton from './AnimatedButton'
 
 const COLUMNS = [
   { title: 'For senders', links: ['Get a quote', 'Pricing', 'Track order', 'Coverage map'] },
@@ -19,13 +20,9 @@ export default function Footer() {
           <Cube className="h-4 w-4 text-green-400" strokeWidth={9} /> Get in touch
         </p>
         <h2 className="display text-[clamp(2rem,5vw,3.6rem)] text-white">Ready when you are.</h2>
-        <div className="mt-2">
-          <CircularCTA
-            text="Let's work together • Start your project • "
-            href="#quote"
-            ariaLabel="Start your project"
-          />
-        </div>
+        <AnimatedButton as="a" href="#quote" variant="green" className="mt-2">
+          Get a quote <ArrowRight className="h-4 w-4" />
+        </AnimatedButton>
       </div>
 
       <div className="container-x py-16">
@@ -61,9 +58,7 @@ export default function Footer() {
               <ul className="mt-4 space-y-3">
                 {col.links.map((l) => (
                   <li key={l}>
-                    <a href="#top" className="text-sm font-semibold text-white/60 transition-colors hover:text-white">
-                      {l}
-                    </a>
+                    <SwapLink href="#top" label={l} className="text-sm font-semibold text-white/60" />
                   </li>
                 ))}
               </ul>
@@ -94,9 +89,9 @@ export default function Footer() {
         >
           <p className="text-sm font-semibold text-white/50">© 2026 Frostline Logistics. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-white/50">
-            <a href="#privacy" className="transition-colors hover:text-white">Privacy</a>
-            <a href="#privacy" className="transition-colors hover:text-white">Terms</a>
-            <a href="#privacy" className="transition-colors hover:text-white">Cookies</a>
+            <SwapLink href="#privacy" label="Privacy" />
+            <SwapLink href="#privacy" label="Terms" />
+            <SwapLink href="#privacy" label="Cookies" />
           </div>
         </div>
       </div>

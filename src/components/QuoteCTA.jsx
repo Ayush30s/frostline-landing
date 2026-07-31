@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, ArrowRight } from 'lucide-react'
 import GiantWord from './GiantWord'
+import AmbientBackground from './AmbientBackground'
+import AnimatedButton from './AnimatedButton'
 
 const GUARANTEES = [
   'A free design of your cold-chain run',
@@ -16,6 +18,7 @@ export default function QuoteCTA() {
 
   return (
     <section id="quote" className="relative overflow-clip bg-black py-28 text-white md:py-40">
+      <AmbientBackground />
       <GiantWord
         text="CONNECT"
         anim="mask"
@@ -46,13 +49,12 @@ export default function QuoteCTA() {
           </ul>
         </motion.div>
 
-        {/* Right — form (integrated, not a heavy box) */}
+        {/* Right — form merged into the section (no panel box) */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-white/10 bg-white/[0.02] p-7 md:p-9"
         >
           {sent ? (
             <div className="flex min-h-[22rem] flex-col items-center justify-center text-center">
@@ -112,9 +114,9 @@ export default function QuoteCTA() {
                 </a>
                 .
               </p>
-              <button type="submit" className="btn btn-green w-full">
+              <AnimatedButton as="button" type="submit" variant="green" className="w-full">
                 Request my quote <ArrowRight className="h-4 w-4" />
-              </button>
+              </AnimatedButton>
             </form>
           )}
         </motion.div>

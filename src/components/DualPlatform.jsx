@@ -13,7 +13,7 @@ function Dashboard() {
     { id: 'FL-2046', cargo: 'Vaccine batch', temp: '-2°C', status: 'Loading', live: false },
   ]
   return (
-    <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_50px_120px_-50px_rgba(0,0,0,0.28)] transition-shadow duration-500 group-hover:shadow-[0_60px_140px_-45px_rgba(0,0,0,0.35)]">
+    <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-black shadow-2xl transition-shadow duration-500">
       {/* browser chrome */}
       <div className="flex items-center gap-3 border-b border-black/[0.05] bg-[#fbfbfa] px-5 py-3.5">
         <div className="flex gap-2">
@@ -89,11 +89,11 @@ function Phone() {
     { name: 'Ana L.', vehicle: 'Freezer truck · -18°C', price: '2.40', initials: 'AL' },
   ]
   return (
-    <div className="rounded-[2.6rem] bg-[#0b0b0c] p-2.5 shadow-[0_40px_90px_-35px_rgba(0,0,0,0.45)]">
-      <div className="overflow-hidden rounded-[2.1rem] bg-white">
+    <div className="rounded-[1rem] shadow-black shadow-2xl">
+      <div className="overflow-hidden rounded-[1rem] bg-white">
         {/* notch */}
         <div className="relative flex h-9 items-center justify-center">
-          <div className="absolute top-2 h-5 w-24 rounded-full bg-[#0b0b0c]" />
+          <div className="absolute top-2 h-3 w-20 rounded-full bg-[#0b0b0c]" />
         </div>
         <div className="space-y-3.5 px-4 pb-5">
           <p className="text-base font-semibold tracking-tight text-ink">Find a transporter</p>
@@ -111,7 +111,7 @@ function Phone() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center">
-                    <p className="truncate text-sm font-semibold text-ink">{d.name}</p>
+                   
                     <span className="flex items-center gap-1 text-[10px] font-medium text-green-600">
                       <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> Available
                     </span>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import Cube from './Cube'
+import AmbientBackground from './AmbientBackground'
 
 const LAWS = [
   {
@@ -215,6 +216,7 @@ export default function Manifesto() {
           className="relative mt-16"
         >
           <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+            <AmbientBackground frost />
             <motion.span
               style={{ x: bgX }}
               aria-hidden
@@ -223,7 +225,7 @@ export default function Manifesto() {
               8&nbsp;LAWS
             </motion.span>
 
-            <motion.div ref={trackRef} style={{ x }} className="flex items-center gap-6 pl-[6vw] pr-[6vw]">
+            <motion.div ref={trackRef} style={{ x }} className="relative z-10 flex items-center gap-6 pl-[6vw] pr-[6vw]">
               {LAWS.map((law, i) => (
                 <div
                   key={i}

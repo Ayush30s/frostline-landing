@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import GiantWord from "./GiantWord";
 import SectionHead from "./SectionHead";
+import Tilt from "./Tilt";
+import AmbientBackground from "./AmbientBackground";
 
 const FEATURES = [
   {
@@ -49,6 +51,7 @@ export default function FeaturesGrid() {
       id="features"
       className="section-pad relative overflow-hidden bg-black"
     >
+      <AmbientBackground />
       <GiantWord
         text="EXCELLENCE"
         anim="diag"
@@ -60,14 +63,16 @@ export default function FeaturesGrid() {
           label="Capabilities"
           title="Precision, built into every mile."
           dark
+          reveal="char"
         />
 
         <div className="mt-20 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => {
             const fromTop = i % 2 === 0;
             return (
-              <div
+              <Tilt
                 key={f.title}
+                max={6}
                 className="group overflow-hidden rounded-xl border border-white/10 bg-[#0d0d0d] transition-colors duration-300 hover:border-green-500 hover:bg-green-500"
               >
                 <motion.div
@@ -85,7 +90,7 @@ export default function FeaturesGrid() {
                     {f.desc}
                   </p>
                 </motion.div>
-              </div>
+              </Tilt>
             );
           })}
         </div>

@@ -5,9 +5,12 @@ import GiantWord from './GiantWord'
 const NATURE = '/images/istockphoto-462868653-612x612.jpg'
 
 const FOODS = [
+  { src: '/images/cargo-seafood.jpg', label: 'Seafood' },
   { src: '/images/pngtree-frozen-vegetables-salad-healthy-cut-photo-picture-image_7401705.jpg', label: 'Frozen vegetables' },
-  { src: '/images/sweet-pastry-assortment-top-view_23-2148516578.avif', label: 'Bakery & pastry' },
-  { src: '/images/top-view-background-with-frozen-foods_641503-19470.avif', label: 'Frozen foods' },
+  { src: '/images/cargo-icecream.jpg', label: 'Ice cream' },
+  { src: '/images/cargo-dairy.jpg', label: 'Dairy' },
+  { src: '/images/sweet-pastry-assortment-top-view_23-2148516578.avif', label: 'Bakery' },
+  { src: '/images/cargo-pharma.jpg', label: 'Pharma' },
 ]
 
 const POINTS = [
@@ -60,7 +63,7 @@ export default function Sustainability() {
           <p className="mb-8 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.28em] text-ink/40">
             <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> What we keep perfect
           </p>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
             {FOODS.map((f) => (
               <figure key={f.label} data-reveal className="relative overflow-hidden rounded-xl">
                 <Media src={f.src} ratio="4 / 3" alt={f.label} parallax={0.18} sizes="(max-width: 640px) 100vw, 33vw" />

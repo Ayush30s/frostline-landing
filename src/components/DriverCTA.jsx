@@ -2,6 +2,11 @@ import { motion } from 'framer-motion'
 import { DollarSign, Route, Clock, ArrowRight } from 'lucide-react'
 import Cube from './Cube'
 import GiantWord from './GiantWord'
+import Media from './Media'
+import AnimatedButton from './AnimatedButton'
+
+// Reefer truck at the loading dock (self-hosted, from Unsplash).
+const TRUCK = '/images/driver-truck.jpg'
 
 const PERKS = [
   { icon: DollarSign, title: 'Name your price per km', desc: 'You set the rate. We bring the cold cargo that fits your van.' },
@@ -34,7 +39,25 @@ export default function DriverCTA() {
           </p>
         </div>
 
-        <div className="mt-20 grid grid-cols-1 gap-5 sm:grid-cols-3">
+        {/* Cinematic reefer-truck band */}
+        <Media
+          src={TRUCK}
+          ratio="2.4 / 1"
+          overlay="bottom"
+          reveal
+          parallax={0.12}
+          alt="A refrigerated truck carrying fresh and frozen goods on the open road"
+          className="mt-14 rounded-2xl md:mt-16"
+          sizes="100vw"
+        >
+          <div className="flex h-full w-full items-end p-6 md:p-9">
+            <p className="font-display text-lg font-semibold text-white md:text-2xl">
+              Your van. Your lanes. Our network.
+            </p>
+          </div>
+        </Media>
+
+        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {PERKS.map((p, i) => (
             <motion.div
               key={p.title}
@@ -56,9 +79,9 @@ export default function DriverCTA() {
         </div>
 
         <div className="mt-16">
-          <a href="#quote" className="btn btn-ink">
+          <AnimatedButton as="a" href="#quote" variant="ink">
             Drive with Frostline <ArrowRight className="h-4 w-4" />
-          </a>
+          </AnimatedButton>
         </div>
       </div>
     </section>

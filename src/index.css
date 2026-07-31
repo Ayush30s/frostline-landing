@@ -241,6 +241,107 @@ html.lenis body {
   clip-path: inset(0 0 0 0);
 }
 
+/* ---------- Ambient background: drifting aurora blobs ---------- */
+.amb-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  will-change: transform;
+}
+@keyframes ambDrift1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -8%, 0) scale(1.15);
+  }
+}
+@keyframes ambDrift2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-7%, 6%, 0) scale(0.95);
+  }
+}
+@keyframes ambDrift3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 7%, 0) scale(1.2);
+  }
+}
+
+/* ---------- Intro loader: lock scroll while it's up ---------- */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden !important;
+  height: 100%;
+}
+
+/* ---------- Custom trailing cursor (fine pointer only) ---------- */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 70;
+  will-change: transform;
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, border-color 0.25s ease,
+    background-color 0.25s ease, opacity 0.3s ease;
+}
+.cursor-ring.is-active {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-color: rgba(0, 168, 103, 0.9);
+  background-color: rgba(0, 129, 80, 0.1);
+}
+.cursor-ring.is-down {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+}
+@media (pointer: coarse) {
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* ---------- AnimatedButton: glow, shine sweep, text micro-motion ---------- */
+.anim-btn {
+  box-shadow: 0 6px 22px -10px var(--glow, rgba(0, 168, 103, 0.5));
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+.anim-btn:hover {
+  box-shadow: 0 16px 44px -12px var(--glow, rgba(0, 168, 103, 0.5));
+}
+.anim-btn-text {
+  transition: letter-spacing 0.25s ease, transform 0.25s ease;
+}
+.anim-btn:hover .anim-btn-text {
+  letter-spacing: 0.02em;
+  transform: translateY(-1px);
+}
+.anim-btn-shine {
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-160%) skewX(-16deg);
+  transition: transform 0.7s ease;
+}
+.anim-btn:hover .anim-btn-shine {
+  transform: translateX(160%) skewX(-16deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -249,5 +350,16 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  .cursor-ring {
+    display: none;
+  }
+  .anim-btn,
+  .anim-btn:hover {
+    box-shadow: 0 6px 22px -10px var(--glow, rgba(0, 168, 103, 0.5));
+  }
+  .anim-btn:hover .anim-btn-text {
+    letter-spacing: 0;
+    transform: none;
   }
 }

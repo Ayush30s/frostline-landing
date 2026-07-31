@@ -10,6 +10,7 @@ const TESTIMONIALS = [
     name: 'Elena Kristoffersen',
     company: 'Nordic Seafoods Co.',
     initials: 'EK',
+    avatar: '/images/avatar-elena.jpg',
   },
   {
     quote:
@@ -17,6 +18,7 @@ const TESTIMONIALS = [
     name: 'Marcus Lindqvist',
     company: 'Frost & Flour Bakery',
     initials: 'ML',
+    avatar: '/images/avatar-marcus.jpg',
   },
   {
     quote:
@@ -24,6 +26,7 @@ const TESTIMONIALS = [
     name: 'Dr. Amara Osei',
     company: 'Meridian Pharma Logistics',
     initials: 'AO',
+    avatar: '/images/avatar-amara.jpg',
   },
 ]
 
@@ -93,9 +96,12 @@ export default function Testimonials() {
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-sm font-semibold text-white/70">
-                    {t.initials}
-                  </div>
+                  <img
+                    src={t.avatar}
+                    alt={t.name}
+                    loading="lazy"
+                    className="h-11 w-11 shrink-0 rounded-full border border-white/15 object-cover"
+                  />
                   <div>
                     <p className="text-sm font-semibold text-white">{t.name}</p>
                     <p className="mt-0.5 text-xs font-light text-white/45">{t.company}</p>

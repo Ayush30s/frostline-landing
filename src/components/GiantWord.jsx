@@ -1,20 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { cn } from '../lib/utils'
 
 /**
  * GiantWord — oversized editorial background typography, one per section.
  *
  * Decorative only (aria-hidden), non-interactive, always layered behind content.
- * Entrance is scroll-triggered: an IntersectionObserver adds `.gw-in` when the
- * word enters the viewport, and the `anim` prop selects the CSS entrance variant
- * (up | left | right | scale | blur | diag | mask | vertical).
+ * Two motions:
+ *   - Entrance: an IntersectionObserver adds `.gw-in`; `anim` picks the CSS
+ *     variant (up | left | right | scale | blur | diag | mask | vertical). Those
+ *     variants animate the individual `translate`/`scale`/`filter`/`clip-path`
+ *     properties, so they compose cleanly with…
+ *   - Drift: a scroll-linked horizontal `x` (via `transform`) that moves the word
+ *     across its section as you scroll. `parallax` scales the amount per section.
  *
- * Size / colour / position / rotation are supplied via `className` so every
- * section can look different while sharing one system.
+ * Size / colour / position / rotation are supplied via `className`.
  */
 export default function GiantWord({ text, anim = 'up', parallax, className, style }) {
   const ref = useRef(null)
   const [inView, setInView] = useState(false)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     const el = ref.current
@@ -32,15 +37,19 @@ export default function GiantWord({ text, anim = 'up', parallax, className, styl
     return () => observer.disconnect()
   }, [])
 
+  // Scroll-linked horizontal drift. Amount scales with `parallax` (default ~10%).
+  const amount = parallax != null ? parseFloat(parallax) * 40 : 10
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const x = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : [`${amount}%`, `${-amount}%`])
+
   return (
-    <div
+    <motion.div
       ref={ref}
       aria-hidden="true"
       className={cn('gw', `gw-${anim}`, inView && 'gw-in', className)}
-      style={style}
-      {...(parallax != null ? { 'data-parallax': String(parallax) } : {})}
+      style={{ x, ...style }}
     >
       {text}
-    </div>
+    </motion.div>
   )
 }

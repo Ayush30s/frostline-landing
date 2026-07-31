@@ -49,6 +49,19 @@ export default function About() {
           </ul>
         </div>
       </div>
+
+      <div className="container-x relative z-10 mt-16">
+        <Media
+          src="/images/warehouse.jpg"
+          ratio="21 / 9"
+          overlay="bottom"
+          reveal
+          parallax={0.1}
+          alt="Inside a Frostline cold-storage facility — racks stacked with palletised goods"
+          className="rounded-xl"
+          sizes="100vw"
+        />
+      </div>
     </section>
   )
 }

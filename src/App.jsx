@@ -1,21 +1,26 @@
 import { useEffect } from 'react'
-import { motion, useScroll } from 'framer-motion'
+import { motion, useScroll, MotionConfig } from 'framer-motion'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
+import Loader from './components/Loader'
+import Cursor from './components/Cursor'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Ticker from './components/Ticker'
 import Process from './components/Process'
 import About from './components/About'
+import Statement from './components/Statement'
 import Manifesto from './components/Manifesto'
 import TemperatureVisualizer from './components/TemperatureVisualizer'
 import FeaturesGrid from './components/FeaturesGrid'
 import Showcase from './components/Showcase'
 import DualPlatform from './components/DualPlatform'
 import StatsBar from './components/StatsBar'
+import ColdChainBand from './components/ColdChainBand'
 import Sustainability from './components/Sustainability'
+import StartCTA from './components/StartCTA'
 import Testimonials from './components/Testimonials'
 import DriverCTA from './components/DriverCTA'
 import QuoteCTA from './components/QuoteCTA'
@@ -135,7 +140,14 @@ export default function App() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-black text-white">
+        {/* Intro loader → split reveal into the hero */}
+        <Loader />
+
+      {/* Trailing cursor accent (desktop, fine pointer) */}
+      <Cursor />
+
       {/* Scroll progress bar */}
       <motion.div
         style={{ scaleX: scrollYProgress }}
@@ -148,18 +160,22 @@ export default function App() {
         <Ticker />
         <Process />
         <About />
+        <Statement />
         <Manifesto />
         <TemperatureVisualizer />
         <FeaturesGrid />
         <Showcase />
         <DualPlatform />
         <StatsBar />
+        <ColdChainBand />
         <Sustainability />
+        <StartCTA />
         <Testimonials />
         <DriverCTA />
         <QuoteCTA />
       </main>
       <Footer />
-    </div>
+      </div>
+    </MotionConfig>
   )
 }
