@@ -47,6 +47,9 @@ export default function TemperatureVisualizer() {
 
   return (
     <section ref={sectionRef} className="section-pad relative overflow-clip bg-white text-ink">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <img src="/images/frost-landscape.jpg" alt="" className="h-full w-full object-cover opacity-[0.07]" />
+      </div>
       <GiantWord
         text="PRECISION"
         anim="blur"

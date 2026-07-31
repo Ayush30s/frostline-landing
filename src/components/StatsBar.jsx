@@ -53,6 +53,10 @@ export default function StatsBar() {
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-black py-24 md:py-36">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img src="/images/fleet-truck.jpg" alt="" className="h-full w-full object-cover opacity-[0.12]" />
+        <div className="absolute inset-0 bg-black/70" />
+      </div>
       <AmbientBackground />
       <div className="container-x relative z-10">
         <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.28em] text-white/40">

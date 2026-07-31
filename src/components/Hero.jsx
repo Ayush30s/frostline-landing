@@ -87,6 +87,12 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-screen items-center overflow-hidden bg-black">
+      {/* Dim cinematic photo backdrop */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <img src="/images/fleet-truck.jpg" alt="" className="h-full w-full object-cover opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black" />
+      </div>
+
       {/* Ambient aurora + drifting frost */}
       <AmbientBackground frost className="z-0" />
 

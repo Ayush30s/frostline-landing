@@ -4,6 +4,7 @@ import { Check, ArrowRight } from 'lucide-react'
 import GiantWord from './GiantWord'
 import AmbientBackground from './AmbientBackground'
 import AnimatedButton from './AnimatedButton'
+import Media from './Media'
 
 const GUARANTEES = [
   'A free design of your cold-chain run',
@@ -47,6 +48,15 @@ export default function QuoteCTA() {
               </li>
             ))}
           </ul>
+          <Media
+            src="/images/customer-success.jpg"
+            ratio="16 / 9"
+            reveal
+            parallax={0.1}
+            alt="Frostline customers, cold chain handled"
+            className="mt-10 hidden rounded-xl lg:block"
+            sizes="(max-width: 1024px) 100vw, 45vw"
+          />
         </motion.div>
 
         {/* Right — form merged into the section (no panel box) */}

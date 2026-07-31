@@ -11,6 +11,7 @@ import GiantWord from "./GiantWord";
 import SectionHead from "./SectionHead";
 import Tilt from "./Tilt";
 import AmbientBackground from "./AmbientBackground";
+import Media from "./Media";
 
 const FEATURES = [
   {
@@ -94,6 +95,26 @@ export default function FeaturesGrid() {
             );
           })}
         </div>
+
+        <Media
+          src="/images/network-earth.jpg"
+          ratio="21 / 9"
+          overlay="full"
+          reveal
+          parallax={0.12}
+          alt="Earth at night, city lights glowing — a connected global network"
+          className="mt-16 rounded-2xl"
+          sizes="100vw"
+        >
+          <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+            <p className="eyebrow justify-center text-white/50">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> Always on
+            </p>
+            <p className="mt-4 font-display text-2xl font-semibold text-white md:text-4xl">
+              Live GPS &amp; temperature, logged every 30 seconds.
+            </p>
+          </div>
+        </Media>
       </div>
     </section>
   );

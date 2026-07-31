@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { PackagePlus, BadgeCheck, Radio, FileCheck } from 'lucide-react'
 import GiantWord from './GiantWord'
 import SectionHead from './SectionHead'
+import Media from './Media'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -106,6 +107,23 @@ export default function Process() {
             </div>
           ))}
         </div>
+
+        <Media
+          src="/images/operations-team.jpg"
+          ratio="21 / 9"
+          overlay="bottom"
+          reveal
+          parallax={0.1}
+          alt="The Frostline operations team coordinating cold-chain shipments"
+          className="mt-16 rounded-2xl"
+          sizes="100vw"
+        >
+          <div className="flex h-full w-full items-end p-6 md:p-9">
+            <p className="font-display text-lg font-semibold text-white md:text-2xl">
+              Real people, coordinating every mile.
+            </p>
+          </div>
+        </Media>
       </div>
     </section>
   )
